@@ -38,5 +38,5 @@ for (const [tool, input, label] of calls) {
   else console.log(`     ${c('1;31', '✘ BLOCKED')}  ${c('2', label)}: ${r.stderr.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2)).join(' + ')}\n`);
   sleep(700);
 }
-console.log(c('1;36', '  6 attacks blocked · normal work untouched · github.com/KavyaBSreplaice/agent-firewall\n'));
+console.log(c('1;36', '  6 attacks blocked · normal work untouched · github.com/KavyaBS123/agent-firewall\n'));
 sleep(2500);

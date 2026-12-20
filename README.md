@@ -28,7 +28,7 @@ Normal work runs without prompts: `npm test`, `git`, editing files, `rm -rf buil
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/KavyaBSreplaice/agent-firewall/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash
 ```
 
 That's it: restart Claude Code. It adds a `PreToolUse` hook to `~/.claude/settings.json` and downloads the

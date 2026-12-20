@@ -26,6 +26,6 @@ Honest part: the shell parser isn't proven, and Rattle is a research preview. Th
 It blocked me 4 times while I was building it 😅
 
 Install:
-curl -fsSL https://raw.githubusercontent.com/KavyaBSreplaice/agent-firewall/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash
 
 Repo 👇

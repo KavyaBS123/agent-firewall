@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # One-line install:
-#   curl -fsSL https://raw.githubusercontent.com/KavyaBSreplaice/agent-firewall/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash
 set -euo pipefail
 
 DIR="$HOME/.agent-firewall"
-REPO="https://github.com/KavyaBSreplaice/agent-firewall"
-CORE_URL="https://github.com/KavyaBSreplaice/rattle-build/releases/latest/download/agent-firewall-core-linux-x86_64"
+REPO="https://github.com/KavyaBS123/agent-firewall"
+CORE_URL="https://github.com/KavyaBS123/rattle-build/releases/latest/download/agent-firewall-core-linux-x86_64"
 
 command -v node >/dev/null || { echo "agent-firewall needs Node 18+ (https://nodejs.org)"; exit 1; }
 command -v git  >/dev/null || { echo "agent-firewall needs git"; exit 1; }
