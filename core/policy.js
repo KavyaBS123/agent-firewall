@@ -58,7 +58,7 @@ function rattleSays(op, root, p, cwd, label) {
   const real = realish(normalize(p, cwd) || raw);
   for (const [r, q] of [[root, raw], [realish(root), real]]) {
     const v = rattle.ask(op, r, q);
-    if (v === 'deny') return `${label} [proven Rattle core]`;
+    if (v === 'deny') return `${label} (Rattle-proven)`;
     if (v === 'error') return `Rattle core failed to answer, blocking to be safe`;
   }
   return null;
@@ -67,7 +67,7 @@ function rattleSays(op, root, p, cwd, label) {
 function checkWrite(p, cwd, root) {
   const n = normalize(p, cwd);
   if (n === null) return `cannot resolve path "${p}"`;
-  const viaRattle = rattleSays('W', root, p, cwd, `write/delete outside project or to a secret: ${p}`);
+  const viaRattle = rattleSays('W', root, p, cwd, `outside project or secret: ${p}`);
   if (viaRattle) return viaRattle;
   const r = realish(n);
   if (!inside(n, root) || !inside(r, realish(root))) return `write/delete outside project: ${p}`;

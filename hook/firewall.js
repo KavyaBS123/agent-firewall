@@ -45,7 +45,7 @@ function decide(call, env = {}) {
       break;
     }
   }
-  return why;
+  return [...new Set(why)];
 }
 
 if (require.main === module) {

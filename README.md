@@ -44,16 +44,25 @@ Allow more hosts per project in `.agent-firewall.json`:
 
 ## What is proven, and what isn't
 
-The path rules have a second implementation in [Rattle](https://github.com/anthropics/rattle),
-Anthropic's research language where code ships with a machine-checked proof (`rattle/guard`).
+Every file path decision is made by `agent-firewall-core`, a binary written in
+[Rattle](https://github.com/anthropics/rattle), Anthropic's research language where code ships with a
+machine-checked proof. The hook sends it the raw path (with `..` and `//` still in it) and Rattle decides.
+Source, specs and proofs: [KavyaBS123/rattle-build › rattle/agentfw](https://github.com/KavyaBS123/rattle-build/tree/main/rattle/agentfw).
+The release build fails unless every proof checks, and uses no axioms.
 
-**Proven, once the build passes** (status: see Releases):
-- `may_write(root, path)` returns true **exactly when** the normalised path is the root or under it.
-  `..`, `.`, `//` cannot sneak a path out.
-- `is_secret(path)` returns true **exactly when** a normalised component is `.ssh`, `.aws`, `.gnupg`, `.kube`,
-  or the file is `.env*`, `id_rsa`, `id_ed25519`.
+**Proven** (each function's result equals its spec, for every input):
+- `canon(path)`: splits on `/`, drops `""` and `.`, and `..` removes the previous component.
+- `may_write(root, path)` is true **exactly when** `canon(root)` is a prefix of `canon(path)`, component by component.
+  So `/app/../etc`, `/app//./x` and `/apple` vs `/app` are all decided correctly.
+- `is_secret(path)` is true **exactly when** some component of `canon(path)` is `.ssh`, `.aws`, `.gnupg` or `.kube`,
+  or the last one is `.env`, `.env.*`, `id_rsa` or `id_ed25519`. (`.env.example` counts as secret too.)
 
 **Not proven:**
+- The few lines in `main` that read the request and return the exit code (Rust dialect: memory-safe, but no functional proof).
+- The JavaScript side: the shell parser (deciding which words in a command are paths), symlink resolution and the host allowlist.
+  They are conservative and tested in `test/attacks.test.js`, but not proven.
+- The proofs end at Rattle's model of x86 and Linux, and Rattle itself is a research preview with known holes.
+  This is an experiment, not a security product. Use it as one layer, not your only protection.
 - The shell parser (deciding which words in a command are paths). It is conservative and tested against
   the attacks in `test/attacks.test.js`, but it is not proven.
 - Symlink resolution and the host allowlist.
@@ -63,7 +72,9 @@ Anthropic's research language where code ships with a machine-checked proof (`ra
 ## Test
 
 ```sh
-node --test test/attacks.test.js
+node --test test/attacks.test.js test/rattle-core.test.js
 ```
+
+The second file runs the Rattle binary on tricky paths (it is skipped if the binary isn't installed).
 
 MIT licensed.

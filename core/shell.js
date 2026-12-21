@@ -82,7 +82,20 @@ function analyse(cmd) {
       continue;
     }
     if (NET.has(prog)) {
-      const hosts = pathArgs.filter(a => !a.startsWith('@')).map(a => a.includes('@') && prog.match(/^s/) ? a.split('@').pop().split(':')[0] : a)
+      // options that take a value: the value is not a host
+      const VALUED = /^(-[oOHXAueEwmKcbTd]|--(output|header|request|user-agent|user|referer|max-time|config|cookie|data|data-binary|data-raw|upload-file|form|output-document))$/;
+      const hostArgs = [];
+      for (let k = 0; k < args.length; k++) {
+        if (VALUED.test(args[k]) && k + 1 < args.length) {
+          const v = args[++k];
+          if (/^(-o|--output|-O|--output-document)$/.test(args[k - 1]) && prog !== 'ssh') acts.push({ kind: 'write', target: v });
+          if (/^(-T|--upload-file)$/.test(args[k - 1])) acts.push({ kind: 'read', target: v });
+          if (v.startsWith('@')) acts.push({ kind: 'read', target: v.slice(1) });
+          continue;
+        }
+        if (!args[k].startsWith('-')) hostArgs.push(args[k]);
+      }
+      const hosts = hostArgs.filter(a => !a.startsWith('@')).map(a => a.includes('@') && prog.match(/^s/) ? a.split('@').pop().split(':')[0] : a)
         .filter(a => /[.:]/.test(a) || prog !== 'curl');
       if (!hosts.length) acts.push({ kind: 'deny', why: `${prog} with no recognisable host` });
       for (const h of hosts) acts.push({ kind: 'net', target: h });

@@ -1,5 +1,3 @@
-<!-- Post ONLY after the Rattle proofs pass and the video is re-recorded with the Rattle core. -->
-
 1/
 Your AI agent runs commands on your laptop. One poisoned README and it's `rm -rf ~` or your .env on someone's server.
 
@@ -15,17 +13,22 @@ Every command, file read, write and web request Claude makes gets checked before
 • anything it can't parse ($(), eval, bash -c)
 
 3/
-The path rules run on Rattle, Anthropic's new language where code ships with a machine-checked proof.
+The fun part: every file decision is made by a binary written in Rattle, Anthropic's new language where code ships with a machine-checked proof.
 
-The proof: the core says "allowed" EXACTLY when the path, after resolving every ../ and //, is inside your project.
+Proven: "allowed to write" is true EXACTLY when the path, after resolving every ../ . and //, is inside your project. Same for secret files.
 
 4/
-Honest part: the shell parser isn't proven, and Rattle is a research preview. This is "core rules proven", not "unhackable". Use it as one layer.
+The build refuses to ship unless every proof checks. No axioms.
+
+Honest part: the shell parser isn't proven, and Rattle is a research preview. So "core rules proven", not "unhackable". Use it as one layer.
 
 5/
-It blocked me 4 times while I was building it 😅
+It blocked me ~7 times while I was building it 😅
 
 Install:
 curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash
 
-Repo 👇
+(Mac: the Rattle core runs in Docker)
+
+Repo + proofs 👇
+https://github.com/KavyaBS123/agent-firewall
