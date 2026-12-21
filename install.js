@@ -21,4 +21,4 @@ if (!process.argv.includes('--uninstall')) pre.push({ matcher: MATCHER, hooks: [
 s.hooks.PreToolUse = pre;
 fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
 fs.writeFileSync(settingsPath, JSON.stringify(s, null, 2) + '\n');
-console.log(process.argv.includes('--uninstall') ? 'agent-firewall removed.' : `agent-firewall installed. Hook: ${hookCmd}\nBackup: ${settingsPath}.bak-agent-firewall`);
+console.log(process.argv.includes('--uninstall') ? 'agent-firewall removed.' : `agent-firewall installed. Hook: ${hookCmd}` + (fs.existsSync(settingsPath + '.bak-agent-firewall') ? `\nBackup: ${settingsPath}.bak-agent-firewall` : ''));
