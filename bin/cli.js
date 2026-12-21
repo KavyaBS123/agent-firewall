@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npx agent-firewall-cli install | uninstall | status | test
+// npx github:KavyaBS123/agent-firewall install | uninstall | status | test
 // Copies the firewall to ~/.agent-firewall (npx's own folder is temporary),
 // downloads the proof-checked Rattle core, and adds the Claude Code hook.
 'use strict';
@@ -52,7 +52,7 @@ async function install() {
 
   const r = spawnSync(process.execPath, [path.join(DIR, 'install.js')], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status || 1);
-  console.log('\nDone. Restart Claude Code.  Remove any time: npx agent-firewall-cli uninstall');
+  console.log('\nDone. Restart Claude Code.  Remove any time: npx github:KavyaBS123/agent-firewall uninstall');
 }
 
 function uninstall() {
@@ -70,7 +70,7 @@ function status() {
 
 function selfTest() {
   const hook = path.join(DIR, 'hook', 'firewall.js');
-  if (!fs.existsSync(hook)) { console.log('Not installed. Run: npx agent-firewall-cli install'); process.exit(1); }
+  if (!fs.existsSync(hook)) { console.log('Not installed. Run: npx github:KavyaBS123/agent-firewall install'); process.exit(1); }
   const tryCall = (label, command) => {
     const r = spawnSync(process.execPath, [hook], {
       input: JSON.stringify({ tool_name: 'Bash', cwd: os.tmpdir(), tool_input: { command } }),
@@ -89,4 +89,4 @@ if (cmd === 'install') install().catch(e => { console.error(e.message); process.
 else if (cmd === 'uninstall') uninstall();
 else if (cmd === 'status') status();
 else if (cmd === 'test') selfTest();
-else console.log('usage: npx agent-firewall-cli <install | uninstall | status | test>');
+else console.log('usage: npx github:KavyaBS123/agent-firewall <install | uninstall | status | test>');
