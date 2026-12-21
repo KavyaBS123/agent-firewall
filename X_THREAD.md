@@ -26,7 +26,7 @@ Honest part: the shell parser isn't proven, and Rattle is a research preview. So
 It blocked me ~7 times while I was building it 😅
 
 Install:
-curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash
+npx agent-firewall-cli install
 
 (Mac: the Rattle core runs in Docker)
 
