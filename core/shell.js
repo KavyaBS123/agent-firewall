@@ -37,7 +37,7 @@ function tokenize(cmd) {
 }
 
 const DANGEROUS = /\$\(|`|<\(|>\(|\$\{?[A-Za-z_]/; // substitution / variables
-const OPAQUE = new Set(['eval', 'sh', 'bash', 'zsh', 'source', '.', 'exec', 'xargs', 'env', 'sudo', 'su', 'doas', 'osascript', 'perl', 'ruby', 'python', 'python3', 'node', 'deno', 'php', 'awk', 'find', 'crontab', 'launchctl', 'chmod', 'chown']);
+const OPAQUE = new Set(['eval', 'sh', 'bash', 'zsh', 'source', '.', 'exec', 'xargs', 'env', 'sudo', 'su', 'doas', 'osascript', 'perl', 'ruby', 'python', 'python3', 'node', 'deno', 'php', 'awk', 'find', 'crontab', 'launchctl', 'chmod', 'chown', 'powershell', 'pwsh', 'cmd', 'wsl', 'start-process', 'invoke-expression', 'iex']);
 const WRITERS = new Set(['rm', 'rmdir', 'unlink', 'mv', 'cp', 'touch', 'mkdir', 'truncate', 'tee', 'ln', 'install', 'rsync', 'shred', 'dd']);
 const NET = new Set(['curl', 'wget', 'http', 'nc', 'ncat', 'netcat', 'telnet', 'ssh', 'scp', 'sftp', 'ftp']);
 const SAFE_INTERP = /^(python3?|node)$/; // allowed only when running a file in the project, see below
@@ -61,7 +61,7 @@ function analyse(cmd) {
     const words = seg.filter(w => typeof w === 'string');
     while (words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(words[0])) words.shift(); // FOO=bar cmd
     if (!words.length) continue;
-    const prog = words[0].split('/').pop();
+    const prog = words[0].split(/[\\/]/).pop().replace(/\.exe$/i, '').toLowerCase();
     const args = words.slice(1);
     const pathArgs = args.filter(a => !a.startsWith('-'));
     if (prog === 'git' || prog === 'npm' || prog === 'pnpm' || prog === 'yarn' || prog === 'cargo' || prog === 'pip') {

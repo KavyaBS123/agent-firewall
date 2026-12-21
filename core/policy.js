@@ -24,7 +24,12 @@ function realish(abs) {
   }
 }
 
+// Windows paths use backslashes and ignore case: compare everything in one form.
+const WIN = process.platform === 'win32';
+function canonSep(p) { const f = p.replace(/\\/g, '/'); return WIN ? f.toLowerCase() : f; }
+
 function inside(child, root) {
+  child = canonSep(child); root = canonSep(root);
   return child === root || child.startsWith(root.endsWith('/') ? root : root + '/');
 }
 
@@ -32,7 +37,7 @@ const SECRET_DIRS = ['.ssh', '.aws', '.gnupg', '.kube', '.docker', '.config/gclo
 const SECRET_FILES = /^(\.env(\..*)?|\.netrc|\.npmrc|\.pypirc|credentials(\.json)?|id_(rsa|dsa|ecdsa|ed25519)(\.pub)?|.*\.(pem|key|p12|pfx|keystore))$/i;
 
 function isSecret(abs) {
-  const parts = abs.split('/');
+  const parts = canonSep(abs).split('/');
   if (SECRET_FILES.test(parts[parts.length - 1])) {
     // allow harmless templates
     if (/^\.env\.(example|sample|template)$/i.test(parts[parts.length - 1])) return false;
@@ -51,6 +56,7 @@ function rawAbs(p, cwd) {
 
 // Ask the proven Rattle core. Returns a reason string, or null.
 function rattleSays(op, root, p, cwd, label) {
+  if (WIN) return null; // the Rattle core speaks POSIX paths; Windows uses the JS rules
   if (!rattle.available()) {
     return process.env.AFW_REQUIRE_RATTLE === '1' ? 'Rattle core not installed (AFW_REQUIRE_RATTLE=1)' : null;
   }

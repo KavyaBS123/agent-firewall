@@ -1,11 +1,11 @@
 {
   "name": "agent-firewall-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A firewall between Claude Code and your computer: blocks reading .env and keys, deletes outside your project, and uploads to unknown hosts. Core file rules proven in Rattle.",
   "bin": { "agent-firewall-cli": "bin/cli.js" },
   "files": ["bin/", "hook/", "core/", "install.js", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/attacks.test.js test/rattle-core.test.js" },
+  "scripts": { "test": "node --test test/attacks.test.js test/rattle-core.test.js test/windows-paths.test.js" },
   "keywords": ["claude-code", "ai-agent", "security", "firewall", "hooks", "rattle", "formal-verification"],
   "repository": { "type": "git", "url": "git+https://github.com/KavyaBS123/agent-firewall.git" },
   "homepage": "https://github.com/KavyaBS123/agent-firewall",
