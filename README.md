@@ -28,16 +28,16 @@ Normal work runs without prompts: `npm test`, `git`, editing files, `rm -rf buil
 ## Install
 
 ```sh
-npx github:KavyaBS123/agent-firewall install
+npx agent-firewall-cli install
 ```
 
 That's it: restart Claude Code. It copies the firewall to `~/.agent-firewall`, adds a `PreToolUse` hook to
 `~/.claude/settings.json` and downloads the Rattle core (on macOS it runs in Docker).
 
 ```sh
-npx github:KavyaBS123/agent-firewall test        # see it block a few attacks
-npx github:KavyaBS123/agent-firewall status      # is the hook on, is the Rattle core in use
-npx github:KavyaBS123/agent-firewall uninstall
+npx agent-firewall-cli test        # see it block a few attacks
+npx agent-firewall-cli status      # is the hook on, is the Rattle core in use
+npx agent-firewall-cli uninstall
 ```
 
 No npm? `curl -fsSL https://raw.githubusercontent.com/KavyaBS123/agent-firewall/main/install.sh | bash` does the same.
